@@ -6,4 +6,4 @@ If you haven't already, start [here](https://github.com/painebenjamin/app.enfugu
 
 ## Python Library Documentation
 
-If you're looking for information about the Enfugue Diffusion Pipeline and the Python library, start [here](https://github.com/painebenjamin/enfugue/tree/main/src/python/app.enfugue.ai/diffusion).
+If you're looking for information about the Enfugue Diffusion Pipeline and the Python library, start [here](https://github.com/painebenjamin/app.enfugue.ai/tree/main/src/python/enfugue/diffusion).
