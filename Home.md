@@ -7,3 +7,7 @@ If you haven't already, start [here](https://github.com/painebenjamin/app.enfugu
 ## Python Library Documentation
 
 If you're looking for information about the Enfugue Diffusion Pipeline and the Python library, start [here](https://github.com/painebenjamin/app.enfugue.ai/tree/main/src/python/enfugue/diffusion).
+
+## Configurables
+
+Want to change how Enfugue is deployed? It's just a few keystrokes away, check [here](https://github.com/painebenjamin/app.enfugue.ai/wiki/Configuration-for-Advanced-Users) for details.
