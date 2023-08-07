@@ -1,5 +1,9 @@
 There are numerous configuration options available to power users to cater their Enfugue installation as they wish.
 
+# Environment Overrides
+
+All configuration that is present in configuration files can be overridden using environment variables. The name of an environment variable that corresponds to a given configuration key is the same text in uppercase, with underscore separations between dictionaries. For example, the configuration `server.port` can be overridden with the environment variable `SERVER_PORT`.
+
 # Where to find Configuration
 
 There are two different methods recommended for editing configuration, depending on your installation:
