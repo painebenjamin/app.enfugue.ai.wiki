@@ -33,8 +33,8 @@ Keys under 'server' control how the backend listens to and responds to requests.
 - `server.allowlist` controls network addresses that are permitted to communicate with the backend. By default, all `127.0.0.x` and `192.168.x.y` are on the allowlist, and anything else is disallowed. Use a `/` to indicate significant bits of an address for masking.
 
 ## CMS
-Keys under `server.cms` (content management system) control details regarding how the front-end is configured to communicate with the backend.
+Keys under `server.cms` (content management system) control details regarding how the front-end is configured to communicate with the backend. By default, these paths are assembled based on the values for `secure`, `domain` and `port`, such that URLs start with `https` if `secure` is `true`, followed by the value for `domain`, followed by the value for `port`. 
 
-- `server.cms.path.root` Is the *root path* to your installation. This should mirror the settings for `secure`, `domain` and `port`, such that it should start with `https` if `secure` is `true`, followed by the value for `domain`, followed by the value for `port`. The default value for this is `https://app.enfugue.ai:45554/`, following the default settings.
-- `server.cms.path.static` Is the path to static files in your installation. This should always be equal to  `${server.cms.path.root}/static`, *except* in circumstances where Enfugue is being deployed in a shared server environment.
-- `server.cms.path.api` Is the path to API in your installation. This should always be equal to  `${server.cms.path.root}/api`, *except* in circumstances where Enfugue is being deployed in a shared server environment.
+- `server.cms.path.root` Is the *root path* to your installation. The default value is `https://app.enfugue.ai:45554/`, following the default settings.
+- `server.cms.path.static` Is the path to static files in your installation. This should always be equal to `${server.cms.path.root}/static`, *except* in circumstances where Enfugue is being deployed in a shared server environment.
+- `server.cms.path.api` Is the path to API in your installation. This should always be equal to `${server.cms.path.root}/api`, *except* in circumstances where Enfugue is being deployed in a shared server environment.
