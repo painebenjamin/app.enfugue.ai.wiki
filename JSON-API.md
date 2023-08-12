@@ -10,6 +10,8 @@ When using Authentication, all endpoints require you pass an authentication toke
 
 ```sh
 $ curl -X POST -d '{"username": "enfugue", "password": "enfugue"}' https://app.enfugue.ai:45554/api/login
+```
+```json
 {
   "meta": {
     "params": {}
@@ -32,6 +34,8 @@ To pass the authentication token in your request. You should use the `token_type
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api
+```
+```json
 {
   "errors": [
     {
@@ -41,7 +45,11 @@ $ curl https://app.enfugue.ai:45554/api
     }
   ]
 }
+```
+```sh
 $ curl -H "Authorization: Bearer 3a12f47da5da41c798ef0c60bbf00ce0" https://app.enfugue.ai:45554/api
+```
+```json
 {
   "meta": {
     "params": {}
@@ -103,10 +111,13 @@ When using the `GET` method, there are a number of URL parameters you may pass t
 
 ### Get User(s)
 `GET https://app.enfugue.ai:45554/api/users(/{{ username }})`
+
 Username is optional.
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/users
+```
+```json
 {
   "meta": {
     "params": {},
@@ -132,6 +143,8 @@ $ curl https://app.enfugue.ai:45554/api/users
 
 ```sh
 $ curl -X POST -d '{"username": "myuser", "new_password": "mypassword", "repeat_password": "mypassword", "admin": true}' https://app.enfugue.ai:45554/api/users
+```
+```json
 {
   "meta": {
     "params": {},
@@ -154,6 +167,8 @@ $ curl -X POST -d '{"username": "myuser", "new_password": "mypassword", "repeat_
 
 ```sh
 $ curl -X POST -d '{"admin": false}' https://app.enfugue.ai:45554/api/users/myuser
+```
+```json
 {
   "meta": {
     "params": {},
@@ -176,6 +191,8 @@ $ curl -X POST -d '{"admin": false}' https://app.enfugue.ai:45554/api/users/myus
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/users/myuser
+```
+```json
 {
   "meta": {
     "params": {}
@@ -191,6 +208,8 @@ $ curl -X DELETE https://app.enfugue.ai:45554/api/users/myuser
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/models
+```
+```json
 {
   "meta": {
     "params": {},
@@ -225,6 +244,8 @@ Include more information by passing `?include={{ object }}`, where `object` is o
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/models/SDXL?include=vae\&include=refiner\&include=config
+```
+```json
 {
   "meta": {
     "params": {
@@ -303,6 +324,8 @@ $ curl https://app.enfugue.ai:45554/api/models/SDXL?include=vae\&include=refiner
 
 ```sh
 $ curl -X POST -d '{"name": "My Model", "checkpoint": "sd_xl_base_1.0.safetensors"}' https://app.enfugue.ai:45554/api/models
+```
+```json
 {
   "meta": {
     "params": {}
@@ -325,6 +348,8 @@ $ curl -X POST -d '{"name": "My Model", "checkpoint": "sd_xl_base_1.0.safetensor
 
 ```sh
 $ curl -X PATCH -d '{"scheduler": "ddim"}' https://app.enfugue.ai:45554/api/models/My%20Model
+```
+```json
 {
   "meta": {
     "params": {}
@@ -347,6 +372,8 @@ $ curl -X PATCH -d '{"scheduler": "ddim"}' https://app.enfugue.ai:45554/api/mode
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/models/My%20Model
+```
+```json
 {
   "meta": {
     "params": {}
@@ -362,6 +389,8 @@ $ curl -X DELETE https://app.enfugue.ai:45554/api/models/My%20Model
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/invocation-history?limit=1
+```
+```json
 {
   "meta": {
     "params": {
@@ -480,6 +509,8 @@ $ curl https://app.enfugue.ai:45554/api/invocation-history?limit=1
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/invocation/4547f0f712084414940006bc1fbfb8b2
+```
+```json
 {
   "meta": {
     "params": {}
@@ -499,6 +530,8 @@ These endpoints still use JSON, but are not performing representative state tran
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/checkpoints
+```
+```json
 {
   "meta": {
     "params": {}
@@ -536,6 +569,8 @@ $ curl https://app.enfugue.ai:45554/api/checkpoints
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/lora
+```
+```json
 {
   "meta": {
     "params": {}
@@ -554,6 +589,8 @@ $ curl https://app.enfugue.ai:45554/api/lora
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/lycoris
+```
+```json
 {
   "meta": {
     "params": {}
@@ -569,6 +606,8 @@ $ curl https://app.enfugue.ai:45554/api/lycoris
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/inversions
+```
+```json
 {
   "meta": {
     "params": {}
@@ -586,6 +625,8 @@ $ curl https://app.enfugue.ai:45554/api/inversions
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/settings
+```
+```json
 {
   "meta": {
     "params": {}
@@ -608,6 +649,8 @@ $ curl https://app.enfugue.ai:45554/api/settings
 
 ```sh
 $ curl -X POST -d '{"cache_mode": null}' https://app.enfugue.ai:45554/api/settings
+```
+```json
 {
   "meta": {
     "params": {}
@@ -686,6 +729,8 @@ Parameters include:
 
 ```sh
 $ curl -d '{"prompt": "Hello, world!"}' https://app.enfugue.ai:45554/api/invoke
+```
+```json
 {
   "meta": {
     "params": {}
@@ -711,6 +756,8 @@ Status is one of `queued|processing|completed|error`
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/invocation/fb8cb1cede594ef2b7f5171bc5fc47dd
+```
+```json
 {
   "meta": {
     "params": {}
