@@ -133,7 +133,7 @@ $ curl https://app.enfugue.ai:45554/api/invocation-history?limit=1
 ### Delete Invocation History (Removes Images)
 `DELETE /api/invocation/{{ uuid }}`
 
-```
+```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/invocation/4547f0f712084414940006bc1fbfb8b2
 {"meta": {"params": {}}, "data": null}
 ```
@@ -142,12 +142,46 @@ $ curl -X DELETE https://app.enfugue.ai:45554/api/invocation/4547f0f712084414940
 
 These endpoints still use JSON, but are not performing representative state transfer.
 
+## Local Files
+
+### Get Checkpoints
+`GET /api/checkpoints`
+
+```sh
+$ curl https://app.enfugue.ai:45554/api/checkpoints
+{"meta": {"params": {}}, "data": ["cyberrealistic_v30-inpainting.safetensors", "cyberrealistic_v30.safetensors", "darkSushiMixMix_225D.safetensors", "deliberate_v2.ckpt", "dreamshaperXL10_alpha2Xl10.safetensors", "dreamshaper_6BakedVae-inpainting.safetensors", "dreamshaper_6BakedVae.safetensors", "dreamshaper_7-inpainting.safetensors", "dreamshaper_7.safetensors", "icbinpICantBelieveIts_v8.ckpt", "meinamix_meinaV10.safetensors", "meinamix_meinaV11.safetensors", "realisticVisionV20_v20-inpainting.ckpt", "realisticVisionV20_v20.ckpt", "realisticVisionV30_v30VAE.safetensors", "realisticVisionV40_v40VAE-inpainting.safetensors", "realisticVisionV40_v40VAE.safetensors", "reliberate_v10.safetensors", "sd-v1-5-inpainting.ckpt", "sd_xl_base_1.0.safetensors", "sd_xl_refiner_1.0.safetensors", "taurealMix_v37Fp16prunedVae.safetensors", "v1-5-pruned.ckpt"]}
+```
+
+### Get LoRA
+`GET /api/lora`
+
+```sh
+$ curl https://app.enfugue.ai:45554/api/lora
+{"meta": {"params": {}}, "data": ["3DMM_V12.safetensors", "margot_lora_sdxl_v1-000006.safetensors", "pixel-art-xl.safetensors", "sd_xl_offset_example-lora_1.0.safetensors"]}
+```
+
+### Get Lycoris
+`GET /api/lycoris`
+
+```sh
+$ curl https://app.enfugue.ai:45554/api/lycoris
+{"meta": {"params": {}}, "data": ["SM(120R).safetensors"]}
+```
+
+### Get Textual Inversion
+`GET /api/inversion`
+
+```sh
+$ curl https://app.enfugue.ai:45554/api/inversions
+{"meta": {"params": {}}, "data": ["EasyNegativeV2.safetensors"]}
+```
+
 ## Settings
 
 ### Get Settings
 `GET /api/settings`
 
-```
+```sh
 $ curl https://app.enfugue.ai:45554/api/settings
 {"meta": {"params": {}}, "data": {"safe": false, "auth": false, "max_queued_invocations": 4, "max_queued_downloads": 10, "max_concurrent_downloads": 2, "switch_mode": "offload", "cache_mode": "xl", "precision": null}}
 ```
@@ -155,7 +189,7 @@ $ curl https://app.enfugue.ai:45554/api/settings
 ### Update Settings
 `POST /api/settings/`
 
-```
+```sh
 $ curl -X POST -d '{"cache_mode": null}' https://app.enfugue.ai:45554/api/settings
 {"meta": {"params": {}}, "data": {"safe": false, "auth": false, "max_queued_invocations": 4, "max_queued_downloads": 10, "max_concurrent_downloads": 2, "switch_mode": "offload", "cache_mode": null, "precision": null}}
 ```
@@ -229,19 +263,24 @@ $ curl -d '{"prompt": "Hello, world!"}' https://app.enfugue.ai:45554/api/invoke
 
 Status is one of `queued|processing|completed|error`
 
-```
+```sh
 $ curl https://app.enfugue.ai:45554/api/invocation/fb8cb1cede594ef2b7f5171bc5fc47dd
 {"meta": {"params": {}}, "data": {"id": 1, "uuid": "fb8cb1cede594ef2b7f5171bc5fc47dd", "status": "completed", "progress": 1.0, "step": 45, "duration": 31.177126, "total": 45, "images": ["images/fb8cb1cede594ef2b7f5171bc5fc47dd_0.png"], "rate": 12.343350538318203}}
 ```
 
 ### Get Invocation Image
 `GET /api/invocation/images/{{ image }}
-```
+
+```sh
 $ curl https://app.enfugue.ai:45554/api/invocation/images/fb8cb1cede594ef2b7f5171bc5fc47dd_0.png > myfile.png
 $ identify myfile.png
 myfile.png PNG 512x512 512x512+0+0 8-bit sRGB 417065B 0.000u 0:00.001
 ```
 
 ## Downloads
+
+// TODO
+
+## Installation/File Management
 
 // TODO
