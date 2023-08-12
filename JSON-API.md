@@ -10,16 +10,72 @@ When using Authentication, all endpoints require you pass an authentication toke
 
 ```sh
 $ curl -X POST -d '{"username": "enfugue", "password": "enfugue"}' https://app.enfugue.ai:45554/api/login
-{"meta": {"params": {}}, "data": {"type": "AuthenticationToken", "attributes": {"access_token": "3a12f47da5da41c798ef0c60bbf00ce0", "created": "2023-08-12T00:04:54.515414", "expires": "2023-09-11T10:04:54.515414", "id": 10, "token_type": "Bearer", "user_id": 1}}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "type": "AuthenticationToken",
+    "attributes": {
+      "access_token": "3a12f47da5da41c798ef0c60bbf00ce0",
+      "created": "2023-08-12T00:04:54.515414",
+      "expires": "2023-09-11T10:04:54.515414",
+      "id": 10,
+      "token_type": "Bearer",
+      "user_id": 1
+    }
+  }
+}
 ```
 
 To pass the authentication token in your request. You should use the `token_type` along with the `access_token` as an `Authentication` header. For example:
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api
-{"errors": [{"status": "401", "title": "AuthenticationError", "detail": "Invalid or no credentials supplied."}]}
+{
+  "errors": [
+    {
+      "status": "401",
+      "title": "AuthenticationError",
+      "detail": "Invalid or no credentials supplied."
+    }
+  ]
+}
 $ curl -H "Authorization: Bearer 3a12f47da5da41c798ef0c60bbf00ce0" https://app.enfugue.ai:45554/api
-{"meta": {"params": {}}, "data": {"status": "idle", "system": {"downloads": {"active": 0, "queued": 0, "total": 0}, "invocations": {"active": false, "queued": 0, "total": 0}}, "gpu": {"driver": "536.99", "name": "NVIDIA GeForce RTX 3090 Ti", "load": 0.43, "temp": 56.0, "memory": {"free": 23014, "total": 24564, "used": 1550, "util": 0.06310047223579221}}, "version": "0.0.0", "uptime": 199.639343}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "status": "idle",
+    "system": {
+      "downloads": {
+        "active": 0,
+        "queued": 0,
+        "total": 0
+      },
+      "invocations": {
+        "active": false,
+        "queued": 0,
+        "total": 0
+      }
+    },
+    "gpu": {
+      "driver": "536.99",
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "load": 0.43,
+      "temp": 56,
+      "memory": {
+        "free": 23014,
+        "total": 24564,
+        "used": 1550,
+        "util": 0.06310047223579221
+      }
+    },
+    "version": "0.0.0",
+    "uptime": 199.639343
+  }
+}
 ```
 
 ## Authorization
@@ -51,7 +107,24 @@ Username is optional.
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/users
-{"meta": {"params": {}, "count": 1}, "data": [{"type": "User", "attributes": {"first_name": "Default", "id": 1, "last_login": "2023-08-12T00:04:54.512234", "last_name": "User", "username": "enfugue"}}]}
+{
+  "meta": {
+    "params": {},
+    "count": 1
+  },
+  "data": [
+    {
+      "type": "User",
+      "attributes": {
+        "first_name": "Default",
+        "id": 1,
+        "last_login": "2023-08-12T00:04:54.512234",
+        "last_name": "User",
+        "username": "enfugue"
+      }
+    }
+  ]
+}
 ```
 
 ### Create User
@@ -59,7 +132,21 @@ $ curl https://app.enfugue.ai:45554/api/users
 
 ```sh
 $ curl -X POST -d '{"username": "myuser", "new_password": "mypassword", "repeat_password": "mypassword", "admin": true}' https://app.enfugue.ai:45554/api/users
-{"meta": {"params": {}, "data": {"type": "User", "attributes": {"first_name": null, "id": 2, "last_login": null, "last_name": null, "username": "myuser"}}}
+{
+  "meta": {
+    "params": {},
+    "data": {
+      "type": "User",
+      "attributes": {
+        "first_name": null,
+        "id": 2,
+        "last_login": null,
+        "last_name": null,
+        "username": "myuser"
+      }
+    }
+  }
+}
 ```
 
 ### Modify User
@@ -67,7 +154,21 @@ $ curl -X POST -d '{"username": "myuser", "new_password": "mypassword", "repeat_
 
 ```sh
 $ curl -X POST -d '{"admin": false}' https://app.enfugue.ai:45554/api/users/myuser
-{"meta": {"params": {}, "data": {"type": "User", "attributes": {"first_name": null, "id": 2, "last_login": null, "last_name": null, "username": "myuser"}}}
+{
+  "meta": {
+    "params": {},
+    "data": {
+      "type": "User",
+      "attributes": {
+        "first_name": null,
+        "id": 2,
+        "last_login": null,
+        "last_name": null,
+        "username": "myuser"
+      }
+    }
+  }
+}
 ```
 
 ### Delete User
@@ -75,7 +176,12 @@ $ curl -X POST -d '{"admin": false}' https://app.enfugue.ai:45554/api/users/myus
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/users/myuser
-{"meta": {"params": {}}, "data": null}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": null
+}
 ```
 
 ## Models
@@ -85,15 +191,111 @@ $ curl -X DELETE https://app.enfugue.ai:45554/api/users/myuser
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/models
-{"meta": {"params": {}, "count": 2}, "data": [{"type": "DiffusionModel", "attributes": {"model": "realisticVisionV40_v40VAE.safetensors", "name": "Realistic Vision", "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy", "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3", "size": 512}}, {"type": "DiffusionModel", "attributes": {"model": "sd_xl_base_1.0.safetensors", "name": "SDXL", "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy", "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3", "size": 1024}}]}
+{
+  "meta": {
+    "params": {},
+    "count": 2
+  },
+  "data": [
+    {
+      "type": "DiffusionModel",
+      "attributes": {
+        "model": "realisticVisionV40_v40VAE.safetensors",
+        "name": "Realistic Vision",
+        "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy",
+        "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3",
+        "size": 512
+      }
+    },
+    {
+      "type": "DiffusionModel",
+      "attributes": {
+        "model": "sd_xl_base_1.0.safetensors",
+        "name": "SDXL",
+        "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy",
+        "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3",
+        "size": 1024
+      }
+    }
+  ]
+}
 ```
 
 Include more information by passing `?include={{ object }}`, where `object` is one of `refiner|inpainter|scheduler|lora|lycoris|inversion|scheduler|config`
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/models/SDXL?include=vae\&include=refiner\&include=config
-{"meta": {"params": {"include": ["vae", "refiner", "config"]}, "count": 1}, "data": [{"type": "DiffusionModel", "attributes": {"model": "sd_xl_base_1.0.safetensors", "name": "SDXL", "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy", "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3", "size": 1024}, "include": {"vae": [{"type": "DiffusionModelVAE", "attributes": {"diffusion_model_name": "SDXL", "name": "xl16"}}], "refiner": [{"type": "DiffusionModelRefiner", "attributes": {"diffusion_model_name": "SDXL", "model": "sd_xl_refiner_1.0.safetensors", "size": 1024}}], "config": [{"type": "DiffusionModelDefaultConfiguration", "attributes": {"configuration_key": "guidance_scale", "configuration_value": 5, "diffusion_model_name": "SDXL"}}, {"type": "DiffusionModelDefaultConfiguration", "attributes": {"configuration_key": "height", "configuration_value": 1024, "diffusion_model_name": "SDXL"}}, {"type": "DiffusionModelDefaultConfiguration", "attributes": {"configuration_key": "width", "configuration_value": 1024, "diffusion_model_name": "SDXL"}}]}}]}
-
+{
+  "meta": {
+    "params": {
+      "include": [
+        "vae",
+        "refiner",
+        "config"
+      ]
+    },
+    "count": 1
+  },
+  "data": [
+    {
+      "type": "DiffusionModel",
+      "attributes": {
+        "model": "sd_xl_base_1.0.safetensors",
+        "name": "SDXL",
+        "negative_prompt": "deformed, (((distorted face))), ((malformed face)), blurry, bad anatomy, bad eyes, disfigured, mutation, mutated, extra limb, missing limb, blurry, floating limbs, disconnected limbs, malformed hands, out of focus, long neck, long body, mutated hands and fingers, out of frame, watermark, cut off, bad art, grainy",
+        "prompt": "RAW photo, highly detailed, intricate detail, 4k, 8k, sharp focus, ultra-detailed, portrait photography, cinestill 800t, Fujifilm XT3",
+        "size": 1024
+      },
+      "include": {
+        "vae": [
+          {
+            "type": "DiffusionModelVAE",
+            "attributes": {
+              "diffusion_model_name": "SDXL",
+              "name": "xl16"
+            }
+          }
+        ],
+        "refiner": [
+          {
+            "type": "DiffusionModelRefiner",
+            "attributes": {
+              "diffusion_model_name": "SDXL",
+              "model": "sd_xl_refiner_1.0.safetensors",
+              "size": 1024
+            }
+          }
+        ],
+        "config": [
+          {
+            "type": "DiffusionModelDefaultConfiguration",
+            "attributes": {
+              "configuration_key": "guidance_scale",
+              "configuration_value": 5,
+              "diffusion_model_name": "SDXL"
+            }
+          },
+          {
+            "type": "DiffusionModelDefaultConfiguration",
+            "attributes": {
+              "configuration_key": "height",
+              "configuration_value": 1024,
+              "diffusion_model_name": "SDXL"
+            }
+          },
+          {
+            "type": "DiffusionModelDefaultConfiguration",
+            "attributes": {
+              "configuration_key": "width",
+              "configuration_value": 1024,
+              "diffusion_model_name": "SDXL"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
 ```
 
 ### Create Model
@@ -101,7 +303,21 @@ $ curl https://app.enfugue.ai:45554/api/models/SDXL?include=vae\&include=refiner
 
 ```sh
 $ curl -X POST -d '{"name": "My Model", "checkpoint": "sd_xl_base_1.0.safetensors"}' https://app.enfugue.ai:45554/api/models
-{"meta": {"params": {}}, "data": {"type": "DiffusionModel", "attributes": {"model": "sd_xl_base_1.0.safetensors", "name": "My Model", "negative_prompt": "", "prompt": "", "size": 512}}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "type": "DiffusionModel",
+    "attributes": {
+      "model": "sd_xl_base_1.0.safetensors",
+      "name": "My Model",
+      "negative_prompt": "",
+      "prompt": "",
+      "size": 512
+    }
+  }
+}
 ```
 
 ### Modify Model
@@ -109,7 +325,21 @@ $ curl -X POST -d '{"name": "My Model", "checkpoint": "sd_xl_base_1.0.safetensor
 
 ```sh
 $ curl -X PATCH -d '{"scheduler": "ddim"}' https://app.enfugue.ai:45554/api/models/My%20Model
-{"meta": {"params": {}}, "data": {"type": "DiffusionModel", "attributes": {"model": "sd_xl_base_1.0.safetensors", "name": "My Model", "negative_prompt": "", "prompt": "", "size": 512}}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "type": "DiffusionModel",
+    "attributes": {
+      "model": "sd_xl_base_1.0.safetensors",
+      "name": "My Model",
+      "negative_prompt": "",
+      "prompt": "",
+      "size": 512
+    }
+  }
+}
 ```
 
 ### Delete Model
@@ -117,7 +347,12 @@ $ curl -X PATCH -d '{"scheduler": "ddim"}' https://app.enfugue.ai:45554/api/mode
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/models/My%20Model
-{"meta": {"params": {}}, "data": null}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": null
+}
 ```
 
 ## Invocations
@@ -127,7 +362,117 @@ $ curl -X DELETE https://app.enfugue.ai:45554/api/models/My%20Model
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/invocation-history?limit=1
-{"meta": {"params": {"limit": ["1"]}, "count": 77}, "data": [{"type": "DiffusionInvocation", "attributes": {"duration": 339.707587, "error": null, "id": "cf167ce51bd8433b96d46774fd5a61e9", "outputs": 1, "plan": {"model": "C:\\Users\\painebenjamin\\.cache\\enfugue\\checkpoint\\sd_xl_base_1.0.safetensors", "refiner": "C:\\Users\\painebenjamin\\.cache\\enfugue\\checkpoint\\sd_xl_refiner_1.0.safetensors", "inpainter": "C:\\Users\\paine\\.cache\\enfugue\\checkpoint\\realisticVisionV40_v40VAE-inpainting.safetensors", "lora": [], "lycoris": [], "inversion": [], "scheduler": null, "multi_scheduler": null, "vae": null, "width": 1024, "height": 1024, "size": 1024, "inpainter_size": 512, "refiner_size": 1024, "seed": null, "prompt": "A happy-looking puppy", "negative_prompt": "", "image": null, "image_callback_steps": 10, "nodes": [{"width": 1024, "height": 1024, "prompt": "A happy-looking puppy,RAW photo,highly detailed,intricate detail,4k,8k,sharp focus,ultra-detailed,portrait photography,cinestill 800t,Fujifilm XT3", "negative_prompt": "", "controlnet": null, "conditioning_scale": 1.0, "strength": 0.8, "num_inference_steps": 50, "guidance_scale": 7.5, "remove_background": false, "refiner_strength": 0.3, "refiner_guidance_scale": 5, "refiner_aesthetic_score": 6, "refiner_negative_aesthetic_score": 2.5, "process_control_image": true, "scale_to_model_size": true, "image": null, "mask": null, "control_image": null, "children": [], "bounds": [[0, 0], [1024, 1024]]}], "samples": 1, "upscale": {"method": ["esrgan"], "amount": 2, "iterative": true, "diffusion": {"steps": [100], "guidance_scale": [12], "chunking_size": 256, "chunking_blur": 256, "strength": [0.2], "prompt": ["A happy-looking puppy,RAW photo,highly detailed,intricate detail,death and decay incarnated as a fetish of sin,4k,8k,sharp focus,ultra-detailed,portrait photography,cinestill 800t,Fujifilm XT3"], "negative_prompt": [""], "controlnet": [], "scale_chunking_size": true, "scale_chunking_blur": true}}, "chunking_size": 64, "chunking_blur": 64, "build_tensorrt": false}, "started": "2023-07-27T16:34:12", "user_id": 0}}]}
+{
+  "meta": {
+    "params": {
+      "limit": [
+        "1"
+      ]
+    },
+    "count": 77
+  },
+  "data": [
+    {
+      "type": "DiffusionInvocation",
+      "attributes": {
+        "duration": 339.707587,
+        "error": null,
+        "id": "cf167ce51bd8433b96d46774fd5a61e9",
+        "outputs": 1,
+        "plan": {
+          "model": "C:\\Users\\painebenjamin\\.cache\\enfugue\\checkpoint\\sd_xl_base_1.0.safetensors",
+          "refiner": "C:\\Users\\painebenjamin\\.cache\\enfugue\\checkpoint\\sd_xl_refiner_1.0.safetensors",
+          "inpainter": "C:\\Users\\painebenjamin\\.cache\\enfugue\\checkpoint\\realisticVisionV40_v40VAE-inpainting.safetensors",
+          "lora": [],
+          "lycoris": [],
+          "inversion": [],
+          "scheduler": null,
+          "multi_scheduler": null,
+          "vae": null,
+          "width": 1024,
+          "height": 1024,
+          "size": 1024,
+          "inpainter_size": 512,
+          "refiner_size": 1024,
+          "seed": null,
+          "prompt": "A happy-looking puppy",
+          "negative_prompt": "",
+          "image": null,
+          "image_callback_steps": 10,
+          "nodes": [
+            {
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A happy-looking puppy,RAW photo,highly detailed,intricate detail,4k,8k,sharp focus,ultra-detailed,portrait photography,cinestill 800t,Fujifilm XT3",
+              "negative_prompt": "",
+              "controlnet": null,
+              "conditioning_scale": 1,
+              "strength": 0.8,
+              "num_inference_steps": 50,
+              "guidance_scale": 7.5,
+              "remove_background": false,
+              "refiner_strength": 0.3,
+              "refiner_guidance_scale": 5,
+              "refiner_aesthetic_score": 6,
+              "refiner_negative_aesthetic_score": 2.5,
+              "process_control_image": true,
+              "scale_to_model_size": true,
+              "image": null,
+              "mask": null,
+              "control_image": null,
+              "children": [],
+              "bounds": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ]
+            }
+          ],
+          "samples": 1,
+          "upscale": {
+            "method": [
+              "esrgan"
+            ],
+            "amount": 2,
+            "iterative": true,
+            "diffusion": {
+              "steps": [
+                100
+              ],
+              "guidance_scale": [
+                12
+              ],
+              "chunking_size": 256,
+              "chunking_blur": 256,
+              "strength": [
+                0.2
+              ],
+              "prompt": [
+                "A happy-looking puppy,RAW photo,highly detailed,intricate detail,death and decay incarnated as a fetish of sin,4k,8k,sharp focus,ultra-detailed,portrait photography,cinestill 800t,Fujifilm XT3"
+              ],
+              "negative_prompt": [
+                ""
+              ],
+              "controlnet": [],
+              "scale_chunking_size": true,
+              "scale_chunking_blur": true
+            }
+          },
+          "chunking_size": 64,
+          "chunking_blur": 64,
+          "build_tensorrt": false
+        },
+        "started": "2023-07-27T16:34:12",
+        "user_id": 0
+      }
+    }
+  ]
+}
 ```
 
 ### Delete Invocation History (Removes Images)
@@ -135,7 +480,12 @@ $ curl https://app.enfugue.ai:45554/api/invocation-history?limit=1
 
 ```sh
 $ curl -X DELETE https://app.enfugue.ai:45554/api/invocation/4547f0f712084414940006bc1fbfb8b2
-{"meta": {"params": {}}, "data": null}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": null
+}
 ```
 
 # Non-RESTful Endpoints
@@ -149,7 +499,36 @@ These endpoints still use JSON, but are not performing representative state tran
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/checkpoints
-{"meta": {"params": {}}, "data": ["cyberrealistic_v30-inpainting.safetensors", "cyberrealistic_v30.safetensors", "darkSushiMixMix_225D.safetensors", "deliberate_v2.ckpt", "dreamshaperXL10_alpha2Xl10.safetensors", "dreamshaper_6BakedVae-inpainting.safetensors", "dreamshaper_6BakedVae.safetensors", "dreamshaper_7-inpainting.safetensors", "dreamshaper_7.safetensors", "icbinpICantBelieveIts_v8.ckpt", "meinamix_meinaV10.safetensors", "meinamix_meinaV11.safetensors", "realisticVisionV20_v20-inpainting.ckpt", "realisticVisionV20_v20.ckpt", "realisticVisionV30_v30VAE.safetensors", "realisticVisionV40_v40VAE-inpainting.safetensors", "realisticVisionV40_v40VAE.safetensors", "reliberate_v10.safetensors", "sd-v1-5-inpainting.ckpt", "sd_xl_base_1.0.safetensors", "sd_xl_refiner_1.0.safetensors", "taurealMix_v37Fp16prunedVae.safetensors", "v1-5-pruned.ckpt"]}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": [
+    "cyberrealistic_v30-inpainting.safetensors",
+    "cyberrealistic_v30.safetensors",
+    "darkSushiMixMix_225D.safetensors",
+    "deliberate_v2.ckpt",
+    "dreamshaperXL10_alpha2Xl10.safetensors",
+    "dreamshaper_6BakedVae-inpainting.safetensors",
+    "dreamshaper_6BakedVae.safetensors",
+    "dreamshaper_7-inpainting.safetensors",
+    "dreamshaper_7.safetensors",
+    "icbinpICantBelieveIts_v8.ckpt",
+    "meinamix_meinaV10.safetensors",
+    "meinamix_meinaV11.safetensors",
+    "realisticVisionV20_v20-inpainting.ckpt",
+    "realisticVisionV20_v20.ckpt",
+    "realisticVisionV30_v30VAE.safetensors",
+    "realisticVisionV40_v40VAE-inpainting.safetensors",
+    "realisticVisionV40_v40VAE.safetensors",
+    "reliberate_v10.safetensors",
+    "sd-v1-5-inpainting.ckpt",
+    "sd_xl_base_1.0.safetensors",
+    "sd_xl_refiner_1.0.safetensors",
+    "taurealMix_v37Fp16prunedVae.safetensors",
+    "v1-5-pruned.ckpt"
+  ]
+}
 ```
 
 ### Get LoRA
@@ -157,7 +536,17 @@ $ curl https://app.enfugue.ai:45554/api/checkpoints
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/lora
-{"meta": {"params": {}}, "data": ["3DMM_V12.safetensors", "margot_lora_sdxl_v1-000006.safetensors", "pixel-art-xl.safetensors", "sd_xl_offset_example-lora_1.0.safetensors"]}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": [
+    "3DMM_V12.safetensors",
+    "margot_lora_sdxl_v1-000006.safetensors",
+    "pixel-art-xl.safetensors",
+    "sd_xl_offset_example-lora_1.0.safetensors"
+  ]
+}
 ```
 
 ### Get Lycoris
@@ -165,7 +554,14 @@ $ curl https://app.enfugue.ai:45554/api/lora
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/lycoris
-{"meta": {"params": {}}, "data": ["SM(120R).safetensors"]}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": [
+    "SM(120R).safetensors"
+  ]
+}
 ```
 
 ### Get Textual Inversion
@@ -173,7 +569,14 @@ $ curl https://app.enfugue.ai:45554/api/lycoris
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/inversions
-{"meta": {"params": {}}, "data": ["EasyNegativeV2.safetensors"]}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": [
+    "EasyNegativeV2.safetensors"
+  ]
+}
 ```
 
 ## Settings
@@ -183,7 +586,21 @@ $ curl https://app.enfugue.ai:45554/api/inversions
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/settings
-{"meta": {"params": {}}, "data": {"safe": false, "auth": false, "max_queued_invocations": 4, "max_queued_downloads": 10, "max_concurrent_downloads": 2, "switch_mode": "offload", "cache_mode": "xl", "precision": null}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "safe": false,
+    "auth": false,
+    "max_queued_invocations": 4,
+    "max_queued_downloads": 10,
+    "max_concurrent_downloads": 2,
+    "switch_mode": "offload",
+    "cache_mode": "xl",
+    "precision": null
+  }
+}
 ```
 
 ### Update Settings
@@ -191,7 +608,21 @@ $ curl https://app.enfugue.ai:45554/api/settings
 
 ```sh
 $ curl -X POST -d '{"cache_mode": null}' https://app.enfugue.ai:45554/api/settings
-{"meta": {"params": {}}, "data": {"safe": false, "auth": false, "max_queued_invocations": 4, "max_queued_downloads": 10, "max_concurrent_downloads": 2, "switch_mode": "offload", "cache_mode": null, "precision": null}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "safe": false,
+    "auth": false,
+    "max_queued_invocations": 4,
+    "max_queued_downloads": 10,
+    "max_concurrent_downloads": 2,
+    "switch_mode": "offload",
+    "cache_mode": null,
+    "precision": null
+  }
+}
 ```
 
 ## Invocation
@@ -255,7 +686,22 @@ Parameters include:
 
 ```sh
 $ curl -d '{"prompt": "Hello, world!"}' https://app.enfugue.ai:45554/api/invoke
-{"meta": {"params": {}}, "data": {"id": 1, "uuid": "fb8cb1cede594ef2b7f5171bc5fc47dd", "status": "processing", "progress": null, "step": null, "duration": 3.089267, "total": null, "images": null, "rate": null}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "id": 1,
+    "uuid": "fb8cb1cede594ef2b7f5171bc5fc47dd",
+    "status": "processing",
+    "progress": null,
+    "step": null,
+    "duration": 3.089267,
+    "total": null,
+    "images": null,
+    "rate": null
+  }
+}
 ```
 
 ### Get Invocation Status
@@ -265,7 +711,24 @@ Status is one of `queued|processing|completed|error`
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/invocation/fb8cb1cede594ef2b7f5171bc5fc47dd
-{"meta": {"params": {}}, "data": {"id": 1, "uuid": "fb8cb1cede594ef2b7f5171bc5fc47dd", "status": "completed", "progress": 1.0, "step": 45, "duration": 31.177126, "total": 45, "images": ["images/fb8cb1cede594ef2b7f5171bc5fc47dd_0.png"], "rate": 12.343350538318203}}
+{
+  "meta": {
+    "params": {}
+  },
+  "data": {
+    "id": 1,
+    "uuid": "fb8cb1cede594ef2b7f5171bc5fc47dd",
+    "status": "completed",
+    "progress": 1,
+    "step": 45,
+    "duration": 31.177126,
+    "total": 45,
+    "images": [
+      "images/fb8cb1cede594ef2b7f5171bc5fc47dd_0.png"
+    ],
+    "rate": 12.343350538318203
+  }
+}
 ```
 
 ### Get Invocation Image
