@@ -49,7 +49,7 @@ Import arguments are:
 
 You'll then be able to access to UI at https://app.enfugue.ai:45554. See below for information on changing the port.
 
-### Networking and Configuration
+## Networking and Configuration
 
 Enfugue uses a domain-based approach to allow for SSL encryption, enabling some browser features. For this reason, Enfugue uses the domain `app.enfugue.ai`, which resolves to the loopback address, `127.0.0.1`. If you want to run Enfugue somewhere else than your local machine, you have two options:
 
