@@ -781,7 +781,7 @@ $ curl https://app.enfugue.ai:45554/api/invocation/fb8cb1cede594ef2b7f5171bc5fc4
 ```
 
 ### Get Invocation Image
-`GET /api/invocation/images/{{ image }}
+`GET /api/invocation/images/{{ image }}`
 
 ```sh
 $ curl https://app.enfugue.ai:45554/api/invocation/images/fb8cb1cede594ef2b7f5171bc5fc47dd_0.png > myfile.png
