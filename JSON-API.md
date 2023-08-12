@@ -2,6 +2,8 @@
 
 Enfugue uses a JSON API in it's frontend that can also be used by developers to integrate the Enfugue engine and other management capabilities using a simple HTTP interface.
 
+Want to see how to make images? Go to [Invoke](#invoke).
+
 ## Authentication
 
 When using Enfugue in no-authentication mode, there is no authentication necessary, and all operations can be performed without logging in.
