@@ -92,6 +92,10 @@ $ curl -H "Authorization: Bearer 3a12f47da5da41c798ef0c60bbf00ce0" https://app.e
 
 There are two levels of users, `admin` and `user`. Admins are able to perform any action, whereas users are only able to invoke the engine and view their own invocation history.
 
+## About This Documentation
+
+This documentation serves as a starting point for your own integrations. If you want to see more examples of API calls, it's recommended to simply monitor your network panel while using the UI. You can send the same network requests as the UI does from anywhere else.
+
 # RESTful Endpoints
 
 Persistent database objects may be manipulated in a standard RESTful way. You can retrieve objects using the `GET` HTTP method, create them with `POST`, modify them with `PATCH`, and delete them with `DELETE`.
@@ -675,7 +679,9 @@ $ curl -X POST -d '{"cache_mode": null}' https://app.enfugue.ai:45554/api/settin
 ### Invoke
 `POST /api/invoke`
 
-Parameters include:
+There are many parameters to this endpoint, which control how Stable Diffusion will be instantiated and invoked. The parameters are:
+
+#### Pipeline Parameters
 - `model` - Either a filename for a checkpoint or a model name. The filename can be an absolute path, or one relative to the configured checkpoint directory.
 - `model_type` - Optional, force `checkpoint` or `model` lookup in the case of collision.
 - `chunking_size` - The number of pixels to move the frame when doing chunked diffusion. When this number is greater than 0, the engine will only ever process a square in the size of the configured model size at once. After each square, the frame will be moved by this many pixels along either the horizontal or vertical axis, and then the image is re-diffused. When this number is 0, chunking is disabled, and the entire canvas will be diffused at once. Disabling this (setting it to 0) can have varying visual results, but a guaranteed result is drastically increased VRAM usage for large images. A low number can produce more detailed results, but can be noisy, and takes longer to process. A high number is faster to process, but can have poor results especially along frame boundaries.
@@ -688,6 +694,9 @@ Parameters include:
 - `lora` - When not using preconfigured models, you can load one or more LoRA. Pass a single string to load a single model with full weight. Pass a dictionary with `model` and `weight` keys to load a model with a certain weight. Pass an array of either of these to load multiple.
 - `lycoris` - The same as LoRA, but for LyCORIS.
 - `inversion` - The same as LoRA, but for textual inversion. Inversion does _not_ have a weight parameter.
+- `vae` - The name of a VAE to load instead of default. Options are `ema|mse|xl|xl16`.
+
+#### Invocation Parameters
 - `seed` - A seed to use instead of randomized.
 - `width` and `height` - The dimensions of the image to create. Default matches the engine size.
 - `prompt` and `negative_prompt` - These are global and apply to the main diffusion task and all child tasks
@@ -713,7 +722,8 @@ Parameters include:
 - `refiner_aesthetic_score` - Aesthetic scores are assigned to images in SDXL refinement; this controls the positive score. Default is 6.0.
 - `refiner_negative_aesthetic_score` - The same as above, but for the negative. Default is 2.5.
 - `refiner_guidance_scale` - The same as `guidance_scale`, but for when using the refiner. Default is 5.0.
-- `vae` - The name of a VAE to load instead of default. Options are `ema|mse|xl|xl16`.
+
+#### Upscaling Parameters
 - `outscale` - Scale up to this amount using upscaling. You should pass 2, 4, 8, or 16.
 - `upscale` - The method of upscaling to use. Either a single value or an array of values for iterative upscaling. Options are `esrgan|esrganime|gfpgan|lanczos|bilinear|bicubic|nearest`.
 - `upscale_iterative` - Whether or not to upscale iteratively. When passed as `true`, the image will be re-doubled until it reaches your target scale, instead of directly jumping to 4, 8 or 16.
@@ -748,6 +758,38 @@ $ curl -d '{"prompt": "Hello, world!"}' https://app.enfugue.ai:45554/api/invoke
     "images": null,
     "rate": null
   }
+}
+```
+
+#### Addendum: Nodes
+
+You can use the `nodes` parameter to isolate your invocation parameters to a certain area of the canvas; this is how the UI builds and executes it's plan for outpainting, region prompts, etc. The `nodes` parameter takes the majority of the same arguments above, and additionally accepts four more parameters: `x`, `y`, `w` and `h`. These correspond to the pixel positions and dimensions of the node on the canvas.
+
+For example, this invocation payload will create a cat on the left half of an image, and a dog on the right half. It will remove the backgrounds surrounding each subject, then fill in the space around both in a total of three steps.
+
+```json
+{
+    "width": 512,
+    "height": 512,
+    "prompt": "A cat and a dog sleeping peacefully on a rug",
+    "nodes": [
+        {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 512,
+            "prompt": "A cat sleeping peacefully on a rug",
+            "remove_background": true
+        },
+        {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 512,
+            "prompt": "A dog sleeping peacefully on a rug",
+            "remove_background": true
+        }
+    ]
 }
 ```
 
