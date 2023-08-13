@@ -38,7 +38,7 @@ MPS: Unavailable
 The basic run command is:
 
 ```sh
-docker run --rm --gpus all --runtime nvidia -v ${{ YOUR CACHE DIRECTORY }}:/root/.cache -p 45554:45554 ghcr.io/painebenjamin/app.enfugue.ai:latest run
+docker run --rm --gpus all --runtime nvidia -v ${{ YOUR CACHE DIRECTORY }}:/home/enfugue/.cache -p 45554:45554 ghcr.io/painebenjamin/app.enfugue.ai:latest run
 ```
 
 Import arguments are:
