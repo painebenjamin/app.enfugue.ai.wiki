@@ -30,7 +30,7 @@ Keys under 'server' control how the backend listens to and responds to requests.
     2. If you accidentally select a port occupied by other software, it is possible that Enfugue could conflict with them.
 - `server.domain` is the domain the server will listen to. It is set to `app.enfugue.ai`, which is a loopback address resolving to `127.0.0.1`. This value can contain an IP address or a domain.
 - `server.secure` enables or disables SSL/HTTPS. When this is `true`, and `server.domain` is set to `app.enfugue.ai`, the server will fetch a valid SSL certificate for this domain from Enfugue's content delivery network. If `server.domain` is anything else, you must provide your own SSL certificates. These can be configured in `server.key`, `server.cert` and `server.chain` as paths to files containing the appropriate certificates. 
-- `server.allowlist` controls network addresses that are permitted to communicate with the backend. By default, all `127.0.0.x` and `192.168.x.y` are on the allowlist, and anything else is disallowed. Use a `/` to indicate significant bits of an address for masking.
+- `server.allowlist` controls network addresses that are permitted to communicate with the backend. By default, all `127.0.0.x` and `192.168.x.y` are on the allowlist, and anything else is considered 'offlist.' Use a `/` to indicate significant bits of an address for masking.
 - `server.allowlist` controls network addresses that are explicitly NOT permitted to communicate with the backend.
 - `server.offlist` controls what behavior occurs when an IP address does not match any IP mask on the allowlist. The default behavior is `accept`. Set this to `reject` to be restrictive by default.
 
