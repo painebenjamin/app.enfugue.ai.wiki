@@ -1,5 +1,7 @@
 In order to best facilitate Enfugue cohabitating with other Stable Diffusion applications, an effort has been made to support as many model versions and formats as possible. This document serves as a reference for those looking to configure Enfugue for offline use or if you are using the same directories for multiple applications.
 
+When searching for models, Enfugue will look in all directories within the configured directories (including symlinks.)
+
 **Note:** default directories are written using the `~` as a shortcut for the home directory of the current user. For Linux and MacOS users, that is by default located at `/home/<myusername>`. My Windows Users, that is by default located at `C:\Users\<myusername>`, substituting `C:\` for the directory Windows is installed to.
 
 # Checkpoints (Models)
