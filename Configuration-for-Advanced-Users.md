@@ -34,6 +34,21 @@ Keys under 'server' control how the backend listens to and responds to requests.
 - `server.blocklist` controls network addresses that are explicitly NOT permitted to communicate with the backend.
 - `server.offlist` controls what behavior occurs when an IP address does not match any IP mask on the allowlist. The default behavior is `accept`. Set this to `reject` to be restrictive by default.
 
+When deploying multiple servers, you can specify any or all of the keys `host`, `port`, `secure` and `domain` to **arrays**. When any of these are arrays, ENFUGUE will deploy multiple servers, equivalent to the maximum length of any of the input arrays. See the following example:
+
+<div align="center">
+<table>
+<thead><tr><th>Configuration</th><th>Servers</th></tr></thead>
+<tbody><tr><td><pre>host: 0.0.0.0
+domain: [app.enfugue.ai, null]
+port: [45554, 45555, 45556]
+secure: [True, False]</pre>
+</td><td>
+<pre>https://app.enfugue.ai:45554
+http://127.0.0.1:45555
+http://127.0.01:45556</pre>
+</td></tr></tbody></table></div>
+
 ## CMS
 Keys under `server.cms` (content management system) control details regarding how the front-end is configured to communicate with the backend. By default, these paths are assembled based on the values for `secure`, `domain` and `port`, such that URLs start with `https` if `secure` is `true`, followed by the value for `domain`, followed by the value for `port`. 
 
