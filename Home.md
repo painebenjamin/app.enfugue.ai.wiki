@@ -1,8 +1,8 @@
 # Welcome to the Enfugue wiki!
 
 ## Quick-Start Documentation
-
-If you haven't already, start [here](https://github.com/painebenjamin/app.enfugue.ai/tree/main) for the quick-start documentation on installation and usage.
+- [Installing and Running](https://github.com/painebenjamin/app.enfugue.ai/wiki/Installation-and-Running)
+- [New User Quick-Start Guide](https://github.com/painebenjamin/app.enfugue.ai/wiki/New-User-Quick%E2%80%90Start-Guide)
 
 ## Python Library Documentation
 
