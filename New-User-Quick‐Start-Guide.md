@@ -60,7 +60,7 @@ While you had your mouse over the image, you may have noticed the *Result Menu.*
 
 For now, we'll demonstrate how you can work with images as input using the image you just generated. Click *Edit Image* in either menu to send the image back to the (input) canvas.
 
-# Working with Media as Input: Image-to-Image
+# Working with Media as Input: Image-to-Image (I2I)
 
 You now have a view that includes one image input layer. There are a few other things to take note of:
 1. The image is in a container. In this case, the image, the container and the canvas are all the same size, but that can change! Adjust the container in a manner similar to other windows-like interfaces, grabbing the edges or corners to resize the container, and the top bar to move it.
@@ -91,7 +91,7 @@ For now, the easiest role to understand is as a base image to "show" the AI and 
 
 This is just one of the many ways to use an image as input, read on to intermediate and advanced guides for more information. For now there one more major feature to cover - what if we like most of an image, but only want to change part of it or add to it? That's where the next section comes in.
 
-# Inpainting and Outpainting
+# Editing and Extending: Inpainting and Outpainting
 
 To start inpainting, get your canvas back to where it was when we were doing image-to-image - you can edit your newly generated image, or go back to the image you had before, or use any other image you want. Change the visibility mode on the Layer Options menu to **Visible**, then enable **Inpainting** on the Global Options menu. A dark layer is now laid over the input canvas, use your mouse to paint lighter areas that you want to change.
 
