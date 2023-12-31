@@ -1,4 +1,35 @@
-# Portable Executable
+# Automatic Installers
+
+A script is provided for Windows and Linux machines to install, update, and run ENFUGUE. Copy the relevant command below and answer the on-screen prompts to choose your installation type and install optional dependencies.
+
+## Windows
+Access the command prompt from the start menu by searching for "command." Alternatively, hold the windows key on your keyboard and click `x`, then press `r` or click `run`, then type `cmd` and press enter or click `ok`.
+```cmd
+curl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.bat -o enfugue.bat
+.\enfugue.bat
+```
+
+## Linux
+```sh
+curl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.sh -o enfugue.sh
+chmod u+x enfugue.sh
+./enfugue.sh
+```
+
+Both of these commands accept the same flags.
+
+```sh
+USAGE: enfugue.(bat|sh) [OPTIONS]
+Options:
+ --help                   Display this help message.
+ --conda / --portable     Automatically set installation type (do not prompt.)
+ --update / --no-update   Automatically apply or skip updates (do not prompt.)
+ --mmpose / --no-mmpose   Automatically install or skip installing MMPose (do not prompt.)
+```
+
+# Manual Installation
+
+## Portable Executable
 
 1. Navigate to [the Releases page](https://github.com/painebenjamin/app.enfugue.ai/releases) and download the latest release as `.zip` (Windows) or `.tar.gz` (MacOS & Linux).
 2. Extract the archive anywhere. See the releases page for details on extraction.
@@ -6,7 +37,7 @@
 
 On windows, you will now see the Enfugue icon in the bottom-right-hand corner of your screen. Click on this to exit the server when you wish. To enable TensorRT for Windows follow the steps under **Windows TensorRT Support** below.
 
-# Creating your Own Environment and Running from Command Line
+## Creating your Own Environment and Running from Command Line
 
 This instruction assumes you are using a variant of [Conda](https://docs.conda.io/projects/conda/en/stable/).
 1. Choose an environment in in the `environments/` directory that corresponds to your platform and hardware.
@@ -18,11 +49,11 @@ This instruction assumes you are using a variant of [Conda](https://docs.conda.i
 3. Run the command `conda activate enfugue`
 4. Run the command `enfugue run` to run the server. Issue a keyboard interrupt (Ctrl+C) to stop it.
 
-# À la Carte
+## À la Carte
 
 You can install `enfugue` into any other latent diffusion Python environment using `pip install enfugue`. If you are on Linux and want to install TensorRT support as well, use `pip install enfugue[tensorrt]`. If you are on Windows, this will not work, you will need to install the python packages from source as detailed below.
 
-# Addendum: Windows Nvidia TensorRT Support
+## Addendum: Windows Nvidia TensorRT Support
 
 In order to use Nvidia TensorRT on Windows, some additional steps must be taken. This is temporary (hopefully) as TensorRT support for Windows is very new. **Update 2023-12-06: This message is now six months old, but this step is still required. It is expected that TensorRT release 9.0 will fix this.**
 
