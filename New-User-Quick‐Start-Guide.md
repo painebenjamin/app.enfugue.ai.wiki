@@ -1,3 +1,5 @@
+
+![1000052932_edited](https://github.com/painebenjamin/app.enfugue.ai/assets/154959864/4c7e03f8-6f9d-4fd9-8b1f-936941ee96aa)
 # Introduction
 
 Thank you for your interest in ENFUGUE!
