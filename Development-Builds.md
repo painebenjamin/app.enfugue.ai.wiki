@@ -14,8 +14,7 @@ Packaged 2024-01-12, includes DragNUWA and SVD pipeline improvements.
 
 <details>
 <summary>Windows Environment File</summary>
-<pre><code>
-name: enfugue
+<pre><code>name: enfugue
 channels:
   - pytorch
   - defaults
@@ -100,8 +99,7 @@ dependencies:
 
 <details>
 <summary>Linux Environment File</summary>
-<pre><code>
-name: enfugue
+<pre><code>name: enfugue
 channels:
   - pytorch
   - defaults
@@ -181,3 +179,7 @@ dependencies:
     - --extra-index-url https://pypi.ngc.nvidia.com
 </code></pre>
 </details>
+
+# Motion Vector Controls
+
+<ul style='list-style-type: bullet; padding: 1em 1em 0 1em;'><li>Click the <code>Left-Mouse-Button</code> on an empty portion of the canvas to start selecting existing points with a rectangular selector. Hold <code>shift</code> while doing this to add the selected points to your current selection, instead of replacing it. When you left-click on a point on the canvas, it will be grabbed and moved, optionally with shift as well to move all points at once. Left-clicking on a spline instead will select and move the entire spline.</li><li>Click <code>Alt+Left-Mouse-Button</code> on an empty section of the canvas to draw a new linear motion vector. Move your mouse and release it to draw a line between those points. When you use <code>Alt</code> and left-click on a point instead of the canvas, the point will be deleted. Alt-left-clicking a spline will add a new point along the segment your mouse is over.</li><li>Hold <code>Ctrl+Shift</code> and click the left-mouse-button anywhere on the canvas to rotate all selected points about their center.</li><li>When points are selected, press <code>Delete</code> on your keyboard to delete them.</li><li>When points are selected, press <code>Ctrl+C</code> on your keyboard to copy them. You must select at least two points on a spline for it to be copied.</li><li>Holding <code>Ctrl</code> while left-clicking will resume the previous behavior of moving the canvas.</ul>
