@@ -1,6 +1,6 @@
-# enfugue-0.3.3.dev0
+# enfugue-0.3.3.dev1
 
-Packaged 2024-01-12, includes DragNUWA and SVD pipeline improvements.
+Packaged 2024-01-13, includes DragNUWA and SVD pipeline improvements.
 
 # Environment Files
 ## How to Use
@@ -91,7 +91,7 @@ dependencies:
     - git+https://github.com/CompVis/taming-transformers.git@master#egg=taming-transformers
     - git+https://github.com/openai/CLIP.git@main#egg=clip
     - git+https://github.com/CompVis/stable-diffusion.git@main#egg=latent-diffusion
-    - https://cdn.enfugue.ai/enfugue-0.3.3.dev0.tar.gz
+    - https://cdn.enfugue.ai/enfugue-0.3.3.dev1.tar.gz
     - --extra-index-url https://download.pytorch.org/whl/cu118
     - --extra-index-url https://pypi.ngc.nvidia.com
 </code></pre>
@@ -174,7 +174,7 @@ dependencies:
     - git+https://github.com/CompVis/taming-transformers.git@master#egg=taming-transformers
     - git+https://github.com/openai/CLIP.git@main#egg=clip
     - git+https://github.com/CompVis/stable-diffusion.git@main#egg=latent-diffusion
-    - https://cdn.enfugue.ai/enfugue-0.3.3.dev0.tar.gz
+    - https://cdn.enfugue.ai/enfugue-0.3.3.dev1.tar.gz
     - --extra-index-url https://download.pytorch.org/whl/cu118
     - --extra-index-url https://pypi.ngc.nvidia.com
 </code></pre>
