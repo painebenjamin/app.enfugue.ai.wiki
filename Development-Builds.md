@@ -1,5 +1,6 @@
 # enfugue-0.3.3.dev0
-## Packaged 2024-01-12
+
+Packaged 2024-01-12, includes DragNUWA and SVD pipeline improvements.
 
 # Environment Files
 ## How to Use
