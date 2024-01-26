@@ -37,15 +37,17 @@ MPS: Unavailable
 
 The basic run command is:
 
-```sh
-docker run --rm --gpus all --runtime nvidia -v ${{ YOUR CACHE DIRECTORY }}:/home/enfugue/.cache -p 45555:45555 ghcr.io/painebenjamin/app.enfugue.ai:latest run
-```
+`docker run --rm --gpus all --runtime nvidia -v ${{ YOUR CACHE DIRECTORY }}:/home/enfugue/.cache -p 45555:45555 ghcr.io/painebenjamin/app.enfugue.ai:latest run`
 
-Import arguments are:
-1. Passing `--gpus` is essential to tell Docker which GPUs to permit the container to user.
-2. Pass `--runtime nvidia` to force Docker to use the Nvidia runtime.
-3. Pass `-v` to mount a volume of your choice to `/root/.cache`, which is the parent directory where Enfugue looks for files, downloads checkpoints, etc. The directories can also be changed in the UI as needed to anything else.
-4. Pass `-p` to bind the local port `45555` to the container port `45555`. 
+What does this command do?
+1. Passes the `run` command to the `docker` command line tool.
+2. Includes `--rm` to remove any other running ENFUGUE container.
+3. Includes `--gpus all` to let the docker container see attached graphics cards.
+4. Includes `--runtime nvidia` to force Docker to use the Nvidia (GPU-capable) runtime.
+5. Includes `-v ${{ YOUR_CACHE_DIRECTORY }}:/home/enfugue/.cache` to mount the passed directory to ENFUGUES `cache` directory, which is the parent directory where Enfugue looks for files, downloads checkpoints, etc. The directories can also be changed in the UI as needed to anything else. This is not necessary, but is recommended if you intend to use many different AI models.
+6. Includes `-p 45555:45555` to bind the local port `45555` to the container port `45555`, ENFUGUE's `HTTP` listening port.
+7. Uses the image `ghcr.io/painebenjamin/app.enfugue.ai:latest`
+8. Issues the `run` command to the image's executable entrypoint.
 
 You'll then be able to access to UI at http://localhost:45555. See below for information on changing the port or domain.
 
